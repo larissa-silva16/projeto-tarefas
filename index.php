@@ -1,3 +1,4 @@
+
 <?php
 require __DIR__ . '/config/database.php';
 
@@ -38,16 +39,34 @@ $tarefas = $stmt->fetchAll();
                         <th>Descrição</th>
                         <th>Status</th>
                         <th>Criada em</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
+
                 <tbody>
                     <?php foreach ($tarefas as $t): ?>
                         <tr>
                             <td><?= $t['id'] ?></td>
-                            <td><?= htmlspecialchars($t['titulo'], ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= htmlspecialchars($t['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?></td>
-                            <td><?= $rotulos[$t['status']] ?? $t['status'] ?></td>
-                            <td><?= date('d/m/Y H:i', strtotime($t['criada_em'])) ?></td>
+
+                            <td>
+                                <?= htmlspecialchars($t['titulo'], ENT_QUOTES, 'UTF-8') ?>
+                            </td>
+
+                            <td>
+                                <?= htmlspecialchars($t['descricao'] ?? '', ENT_QUOTES, 'UTF-8') ?>
+                            </td>
+
+                            <td>
+                                <?= $rotulos[$t['status']] ?? $t['status'] ?>
+                            </td>
+
+                            <td>
+                                <?= date('d/m/Y H:i', strtotime($t['criada_em'])) ?>
+                            </td>
+
+                            <td>
+                                <a href="editar.php?id=<?= (int) $t['id'] ?>">Editar</a>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>
@@ -56,4 +75,3 @@ $tarefas = $stmt->fetchAll();
     </main>
 </body>
 </html>
-
