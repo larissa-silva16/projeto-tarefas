@@ -26,6 +26,36 @@ if (!$tarefa) {
 
 $erros = [];
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $tarefa['titulo'] = trim($_POST['titulo'] ?? '');
+    $tarefa['descricao'] = trim($_POST['descricao'] ?? '');
+    $tarefa['status'] = $_POST['status'] ?? 'pendente';
+
+    if ($tarefa['titulo'] === '') {
+        $erros[] = 'Informe o título da tarefa.';
+    }
+
+    if (count($erros) === 0) {
+
+        $sql = 'UPDATE tarefas
+                SET titulo = :titulo, descricao = :descricao, status = :status
+                WHERE id = :id';
+
+        $stmt = $pdo->prepare($sql);
+
+        $stmt->execute([
+            ':titulo' => $tarefa['titulo'],
+            ':descricao' => $tarefa['descricao'],
+            ':status' => $tarefa['status'],
+            ':id' => $id,
+        ]);
+
+        header('Location: index.php');
+        exit;
+    }
+}
+
 ?>
 
 <!DOCTYPE html>
